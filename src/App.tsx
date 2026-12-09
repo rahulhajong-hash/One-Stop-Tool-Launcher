@@ -549,7 +549,7 @@ export default function App() {
 
               <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
                 <span className="text-slate-500 dark:text-slate-400 truncate">
-                  Vertex Group - One Stop Tool Launcher
+                  Vertex One - Your One Stop Tool Launcher
                 </span>
                 <ChevronRight className="h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
                 <span className="font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
@@ -621,7 +621,7 @@ export default function App() {
               <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8">
                 <div className="max-w-3xl">
                   <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 text-balance">
-                    Vertex Group - One Stop Tool Launcher
+                    Vertex One - Your One Stop Tool Launcher
                   </h1>
                   <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     Access every operational portal directly within this workspace. Drag or arrange launchers in the order that fits your workflow—your layout is saved locally to your browser only.

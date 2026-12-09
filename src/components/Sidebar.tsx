@@ -71,7 +71,7 @@ export function Sidebar({
           }}
           className="text-left font-display text-sm font-bold leading-snug tracking-tight text-slate-900 dark:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded"
         >
-          Vertex Group - One Stop Tool Launcher
+          Vertex One - Your One Stop Tool Launcher
         </button>
         <div className="flex items-center shrink-0">
           <button
