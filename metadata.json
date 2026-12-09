@@ -1,0 +1,6 @@
+{
+  "name": "Vertex Agent Hub",
+  "description": "One-stop operations portal giving agents direct button access to KPI Audit Form, Login Exception Tracker, Vertex Outlier Finder, and custom workflow links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
