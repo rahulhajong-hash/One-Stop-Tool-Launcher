@@ -30,6 +30,19 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(cnameSrc)) {
             fs.copyFileSync(cnameSrc, cnameDest);
           }
+          // Also publish a ready-to-serve static copy in docs/ (with .nojekyll)
+          // so GitHub Pages branch deployment ("main /docs") works even if
+          // GitHub Actions workflows are not enabled.
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.cpSync(distDir, docsDir, {
+              recursive: true,
+              force: true,
+              filter: (src) => !src.includes(`${path.sep}aistudio`),
+            });
+            fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
+          }
         },
       },
     ],
