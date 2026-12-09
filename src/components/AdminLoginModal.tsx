@@ -4,6 +4,7 @@ import {FormEvent, useState} from 'react';
 interface AdminLoginModalProps {
   adminEmail: string;
   needsSetup: boolean;
+  backendAvailable?: boolean;
   onClose: () => void;
   onAuthenticated: (token: string, email: string) => void;
 }
@@ -11,6 +12,7 @@ interface AdminLoginModalProps {
 export function AdminLoginModal({
   adminEmail,
   needsSetup,
+  backendAvailable = true,
   onClose,
   onAuthenticated,
 }: AdminLoginModalProps) {
@@ -19,11 +21,22 @@ export function AdminLoginModal({
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    backendAvailable
+      ? null
+      : 'Static hosting detected. Admin link management requires running the Node server (npm start).'
+  );
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!backendAvailable) {
+      setError(
+        'Static hosting detected. Admin link management requires running the Node server (npm start).'
+      );
+      return;
+    }
 
     if (needsSetup) {
       if (password.length < 8) {
@@ -44,6 +57,16 @@ export function AdminLoginModal({
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({email: email.trim(), password}),
       });
+      const isJson = (response.headers.get('content-type') || '').includes(
+        'application/json'
+      );
+      if (!isJson) {
+        setError(
+          'Authentication server is not active on static hosting. Run the Node backend (npm start) for admin access.'
+        );
+        setIsSubmitting(false);
+        return;
+      }
       const data = (await response.json()) as {
         token?: string;
         email?: string;

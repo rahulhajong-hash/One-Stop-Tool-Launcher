@@ -6,12 +6,12 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets and CNAME into dist/ so root-relative assets and
+      // GitHub Pages custom domain config resolve in production builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -24,6 +24,11 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const cnameSrc = path.resolve(__dirname, 'CNAME');
+          const cnameDest = path.resolve(distDir, 'CNAME');
+          if (fs.existsSync(distDir) && fs.existsSync(cnameSrc)) {
+            fs.copyFileSync(cnameSrc, cnameDest);
           }
         },
       },

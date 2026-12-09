@@ -95,6 +95,7 @@ export default function App() {
     'rahul.hajong@vertexgroupofcompanies.com'
   );
   const [needsAdminSetup, setNeedsAdminSetup] = useState<boolean>(false);
+  const [backendAvailable, setBackendAvailable] = useState<boolean>(true);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -144,26 +145,40 @@ export default function App() {
           fetch('/api/auth/status'),
           fetch('/api/tools'),
         ]);
-        if (!cancelled && authRes.ok) {
-          const authData = (await authRes.json()) as {
-            needsSetup?: boolean;
-            adminEmail?: string;
-          };
-          if (typeof authData.needsSetup === 'boolean') {
-            setNeedsAdminSetup(authData.needsSetup);
-          }
-          if (authData.adminEmail) {
-            setAdminEmail(authData.adminEmail);
+        if (!cancelled) {
+          const authIsJson =
+            authRes.ok &&
+            (authRes.headers.get('content-type') || '').includes('application/json');
+          if (authIsJson) {
+            setBackendAvailable(true);
+            const authData = (await authRes.json()) as {
+              needsSetup?: boolean;
+              adminEmail?: string;
+            };
+            if (typeof authData.needsSetup === 'boolean') {
+              setNeedsAdminSetup(authData.needsSetup);
+            }
+            if (authData.adminEmail) {
+              setAdminEmail(authData.adminEmail);
+            }
+          } else {
+            setBackendAvailable(false);
           }
         }
-        if (!cancelled && toolsRes.ok) {
+        if (
+          !cancelled &&
+          toolsRes.ok &&
+          (toolsRes.headers.get('content-type') || '').includes('application/json')
+        ) {
           const toolsData = (await toolsRes.json()) as {tools?: AgentTool[]};
           if (Array.isArray(toolsData.tools)) {
             setCustomTools(toolsData.tools);
           }
         }
       } catch {
-        // Ignore transient bootstrap fetch failure
+        if (!cancelled) {
+          setBackendAvailable(false);
+        }
       }
     }
     bootstrapFromServer();
@@ -1008,6 +1023,7 @@ export default function App() {
         <AdminLoginModal
           adminEmail={adminEmail}
           needsSetup={needsAdminSetup}
+          backendAvailable={backendAvailable}
           onClose={() => setIsLoginModalOpen(false)}
           onAuthenticated={(token, email) => {
             setAdminToken(token);
